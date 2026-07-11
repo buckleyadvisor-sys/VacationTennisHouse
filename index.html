@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VacationTennisHouse — Private Estate with Red-Clay Court · Boca Raton</title>
+<meta name="description" content="A private single-story Boca Raton estate with its own red-clay tennis court, heated pool & spa, and nearly an acre of manicured, palm-lined grounds. Check availability and inquire." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   VACATIONTENNISHOUSE
+   Palette:
+     --navy       #1B2A4A  brand primary
+     --navy-deep  #131F38  dark sections
+     --gold       #C49A1A  brand accent
+     --clay       #B9532E  signature (the red-clay court)
+     --travertine #ECE3D2  warm section background
+     --ivory      #FAF7F0  light page background
+   Fonts: Fraunces (display) · Hanken Grotesk (body) · Space Mono (labels)
+   ============================================================ */
+
+:root{
+  --navy:#1B2A4A;
+  --navy-deep:#131F38;
+  --gold:#C49A1A;
+  --gold-soft:#D9B84E;
+  --clay:#B9532E;
+  --clay-soft:#CD6C46;
+  --travertine:#ECE3D2;
+  --ivory:#FAF7F0;
+  --ink:#2A3346;
+  --slate:#5A6478;
+  --line:rgba(27,42,74,.14);
+  --maxw:1220px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Hanken Grotesk",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--ivory);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+/* ---- Type helpers ---- */
+.eyebrow{
+  font-family:"Space Mono",monospace;
+  font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--clay);font-weight:700;
+}
+.serif{font-family:"Fraunces",serif}
+
+h1,h2,h3{font-family:"Fraunces",serif;font-weight:600;line-height:1.05;margin:0;color:var(--navy)}
+h2{font-size:clamp(30px,4.4vw,52px);letter-spacing:-.01em}
+h3{font-size:22px}
+p{margin:0 0 1em}
+
+/* Court-line divider — white centerline w/ a service tick */
+.baseline{position:relative;height:1px;background:var(--line);margin:0}
+.baseline::before{
+  content:"";position:absolute;left:50%;top:-5px;width:1px;height:11px;
+  background:var(--gold);transform:translateX(-50%);
+}
+
+/* ---- Buttons ---- */
+.btn{
+  display:inline-flex;align-items:center;gap:.55em;
+  padding:15px 26px;border-radius:2px;font-weight:600;font-size:15px;
+  letter-spacing:.01em;border:1px solid transparent;transition:.35s var(--ease);
+  white-space:nowrap;
+}
+.btn-gold{background:var(--gold);color:var(--navy-deep);border-color:var(--gold)}
+.btn-gold:hover{background:var(--gold-soft);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn-navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn-navy:hover{background:var(--navy-deep);transform:translateY(-2px)}
+.btn-block{width:100%;justify-content:center}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+header.nav{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  transition:.4s var(--ease);
+  border-bottom:1px solid transparent;
+}
+header.nav.solid{
+  background:rgba(19,31,56,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px}
+.brand{display:flex;align-items:center;gap:11px;color:#fff}
+.brand .mark{
+  width:34px;height:34px;flex:none;border:1.5px solid var(--gold);
+  border-radius:50%;display:grid;place-items:center;color:var(--gold);
+}
+.brand .mark svg{width:18px;height:18px}
+.brand b{font-family:"Fraunces",serif;font-weight:600;font-size:18px;letter-spacing:.01em}
+.brand span{font-family:"Space Mono",monospace;font-size:9px;letter-spacing:.34em;
+  text-transform:uppercase;color:var(--gold-soft);display:block;margin-top:-3px}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{color:rgba(255,255,255,.82);font-size:14.5px;font-weight:500;transition:.25s}
+.nav-links a:hover{color:#fff}
+.nav-links .btn{padding:11px 20px;font-size:14px}
+.nav-toggle{display:none;background:none;border:0;color:#fff}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;
+  color:#fff;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;
+  animation:heroZoom 18s var(--ease) forwards}
+@keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero-bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(19,31,56,.55) 0%,rgba(19,31,56,.15) 32%,rgba(19,31,56,.72) 82%,rgba(19,31,56,.95) 100%)}
+.hero-inner{position:relative;z-index:2;width:100%;padding-bottom:52px;padding-top:120px}
+.hero .eyebrow{color:var(--gold-soft)}
+.hero h1{
+  color:#fff;font-size:clamp(44px,7.4vw,96px);font-weight:600;
+  letter-spacing:-.02em;margin:.28em 0 .32em;max-width:15ch;
+}
+.hero h1 .ul{position:relative;white-space:nowrap;color:#fff}
+.hero h1 .ul::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.14em;
+  background:var(--clay);border-radius:2px;transform:scaleX(0);transform-origin:left;
+  animation:drawUL 1s var(--ease) .7s forwards}
+@keyframes drawUL{to{transform:scaleX(1)}}
+.hero p.lede{font-size:clamp(17px,2vw,21px);color:rgba(255,255,255,.9);max-width:56ch;margin-bottom:1.7em}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+
+/* scoreboard stat strip */
+.scoreboard{
+  position:relative;z-index:2;margin-top:46px;
+  border-top:1px solid rgba(255,255,255,.16);
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.score{padding:20px 22px 4px;border-left:1px solid rgba(255,255,255,.12)}
+.score:first-child{border-left:0;padding-left:0}
+.score .k{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold-soft)}
+.score .v{font-family:"Fraunces",serif;font-size:clamp(18px,2.2vw,25px);color:#fff;
+  line-height:1.15;margin-top:4px}
+
+/* ============================================================
+   INTRO / AT A GLANCE
+   ============================================================ */
+.intro{background:var(--travertine);padding:96px 0}
+.intro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+.intro h2{margin-bottom:.5em}
+.intro .lead{font-size:19px;color:var(--ink)}
+.intro .sub{color:var(--slate)}
+.glance{border-top:1px solid var(--line);padding-top:26px}
+.glance .eyebrow{margin-bottom:18px;display:block}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chip{background:var(--ivory);border:1px solid var(--line);border-radius:3px;padding:16px 18px}
+.chip .ci{display:block;width:22px;height:22px;color:var(--gold);margin-bottom:10px}
+.chip .ci svg{width:100%;height:100%}
+.chip .n{font-family:"Fraunces",serif;font-size:22px;color:var(--navy);line-height:1.1}
+.chip .l{font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--slate);margin-top:6px;line-height:1.4}
+
+/* ============================================================
+   AMENITIES EXPLORER
+   ============================================================ */
+.amen{background:var(--navy);color:#fff;padding:100px 0}
+.amen h2{color:#fff}
+.amen .eyebrow{color:var(--gold-soft)}
+.amen-head{display:flex;justify-content:space-between;align-items:flex-end;
+  gap:30px;margin-bottom:40px;flex-wrap:wrap}
+.amen-head p{color:rgba(255,255,255,.68);max-width:44ch;margin:0}
+.explorer{display:grid;grid-template-columns:290px 1fr;gap:0;
+  border:1px solid rgba(255,255,255,.12);border-radius:4px;overflow:hidden}
+.amen-tabs{display:flex;flex-direction:column;background:var(--navy-deep)}
+.amen-tab{
+  display:flex;align-items:center;gap:15px;padding:22px 24px;text-align:left;
+  background:none;border:0;border-bottom:1px solid rgba(255,255,255,.08);
+  color:rgba(255,255,255,.72);transition:.3s var(--ease);position:relative;
+}
+.amen-tab:last-child{border-bottom:0}
+.amen-tab .ic{width:26px;height:26px;flex:none;color:var(--gold-soft);transition:.3s}
+.amen-tab .ic svg{width:100%;height:100%}
+.amen-tab .tt{font-family:"Fraunces",serif;font-size:18px;font-weight:500;line-height:1.1}
+.amen-tab::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--clay);transform:scaleY(0);transition:.3s var(--ease)}
+.amen-tab:hover{color:#fff;background:rgba(255,255,255,.03)}
+.amen-tab.active{color:#fff;background:rgba(255,255,255,.05)}
+.amen-tab.active::before{transform:scaleY(1)}
+.amen-tab.active .ic{color:var(--clay-soft)}
+.amen-panel{position:relative;min-height:440px;background:var(--navy-deep)}
+.amen-view{position:absolute;inset:0;opacity:0;visibility:hidden;
+  transition:opacity .5s var(--ease);display:grid;grid-template-columns:1.1fr .9fr}
+.amen-view.on{opacity:1;visibility:visible}
+.amen-photo{position:relative;overflow:hidden}
+.amen-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.amen-copy{padding:40px 40px 40px 44px;display:flex;flex-direction:column;justify-content:center}
+.amen-copy h3{color:#fff;font-size:27px;margin-bottom:.5em}
+.amen-copy p{color:rgba(255,255,255,.74);margin-bottom:1.3em}
+.feat{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.feat li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;color:rgba(255,255,255,.85)}
+.feat li::before{content:"";width:7px;height:7px;margin-top:8px;flex:none;
+  background:var(--gold);transform:rotate(45deg)}
+
+/* ============================================================
+   GALLERY
+   ============================================================ */
+.gallery{background:var(--ivory);padding:100px 0}
+.gal-head{text-align:center;margin-bottom:34px}
+.gal-head p{color:var(--slate);max-width:52ch;margin:.6em auto 0}
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:38px}
+.filter{
+  font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  padding:10px 18px;border:1px solid var(--line);border-radius:40px;background:transparent;
+  color:var(--slate);transition:.25s;
+}
+.filter:hover{border-color:var(--navy);color:var(--navy)}
+.filter.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{columns:3;column-gap:16px}
+.tile{position:relative;margin:0 0 16px;break-inside:avoid;overflow:hidden;
+  border-radius:3px;cursor:pointer;background:var(--navy)}
+.tile img{width:100%;transition:transform .7s var(--ease);will-change:transform}
+.tile:hover img{transform:scale(1.06)}
+.tile::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 55%,rgba(19,31,56,.6));
+  opacity:0;transition:.35s}
+.tile:hover::after{opacity:1}
+.tile .cap{position:absolute;left:16px;bottom:14px;z-index:2;color:#fff;
+  font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  opacity:0;transform:translateY(6px);transition:.35s}
+.tile:hover .cap{opacity:1;transform:none}
+.tile.hide{display:none}
+
+/* ============================================================
+   VIDEO TOUR
+   ============================================================ */
+.video{background:var(--navy-deep);padding:100px 0;text-align:center}
+.video .eyebrow{color:var(--gold-soft)}
+.video h2{color:#fff}
+.video p.sub{color:rgba(255,255,255,.66);max-width:52ch;margin:.6em auto 0}
+.video-frame{position:relative;max-width:960px;margin:38px auto 0;aspect-ratio:16/9;
+  border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 30px 70px rgba(0,0,0,.45);cursor:pointer;
+  background:linear-gradient(135deg,#22355c,#0d1424)}
+.video-frame img,
+.video-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.video-frame.playing video{object-fit:contain;background:#000}
+.video-frame::after{content:"";position:absolute;inset:0;background:rgba(19,31,56,.30);transition:.3s}
+.video-frame:hover::after{background:rgba(19,31,56,.12)}
+.video-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
+  width:82px;height:82px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--gold);color:var(--navy-deep);display:grid;place-items:center;
+  transition:.3s var(--ease);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.video-frame:hover .video-play{transform:translate(-50%,-50%) scale(1.08);background:var(--gold-soft)}
+.video-play svg{width:30px;height:30px;margin-left:4px}
+.video-frame.playing::after,.video-frame.playing .video-play{display:none}
+.video-badge{display:inline-flex;align-items:center;gap:9px;margin-top:22px;
+  font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(255,255,255,.55)}
+.video-badge svg{width:15px;height:15px;color:var(--gold-soft)}
+
+/* ============================================================
+   AVAILABILITY (scoreboard)
+   ============================================================ */
+.avail{background:var(--navy-deep);color:#fff;padding:100px 0}
+.avail .eyebrow{color:var(--gold-soft)}
+.avail h2{color:#fff}
+.avail-head{text-align:center;margin-bottom:14px}
+.avail-head p{color:rgba(255,255,255,.66);max-width:50ch;margin:.6em auto 0}
+.cal-shell{max-width:720px;margin:34px auto 0;
+  border:1px solid rgba(255,255,255,.14);border-radius:6px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
+.cal-top{display:flex;align-items:center;justify-content:space-between;
+  padding:20px 24px;border-bottom:1px solid rgba(255,255,255,.12)}
+.cal-top .m{font-family:"Fraunces",serif;font-size:23px}
+.cal-nav{display:flex;gap:8px}
+.cal-nav button{width:40px;height:40px;border:1px solid rgba(255,255,255,.2);
+  background:transparent;color:#fff;border-radius:3px;font-size:16px;transition:.25s}
+.cal-nav button:hover:not(:disabled){background:var(--gold);color:var(--navy-deep);border-color:var(--gold)}
+.cal-nav button:disabled{opacity:.28;cursor:not-allowed}
+.cal-grid{padding:14px 18px 20px}
+.dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;
+  font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.1em;
+  color:var(--gold-soft);padding-bottom:8px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+  grid-auto-rows:58px;gap:5px}
+.day{min-width:0;box-sizing:border-box;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;border-radius:3px;
+  font-size:14.5px;font-variant-numeric:tabular-nums;position:relative;
+  border:1px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.day.empty{visibility:hidden}
+.day.past{
+  background:rgba(255,255,255,.03);
+  border-color:rgba(255,255,255,.06);
+  color:rgba(255,255,255,.28);
+  cursor:default;
+}
+.day.free{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18);
+  color:#fff;cursor:pointer}
+.day.free:hover{background:var(--gold);color:var(--navy-deep);border-color:var(--gold)}
+.day.booked{background:rgba(185,83,46,.30);color:rgba(255,255,255,.5);
+  border-color:rgba(185,83,46,.45);
+  cursor:not-allowed;text-decoration:line-through;text-decoration-color:var(--clay-soft)}
+.day.in-range{background:rgba(196,154,26,.22);border-color:rgba(196,154,26,.35);color:#fff}
+.day.selected{background:var(--gold);color:var(--navy-deep);border-color:var(--gold);font-weight:700}
+.cal-legend{display:flex;gap:24px;justify-content:center;padding:16px 0 4px;flex-wrap:wrap}
+.leg{display:flex;align-items:center;gap:9px;font-size:13px;color:rgba(255,255,255,.75);
+  font-family:"Space Mono",monospace;letter-spacing:.05em}
+.leg i{width:15px;height:15px;border-radius:3px;display:inline-block}
+.leg .a{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18)}
+.leg .b{background:rgba(185,83,46,.30);border:1px solid rgba(185,83,46,.45)}
+.leg .s{background:var(--gold);border:1px solid var(--gold)}
+.cal-select{max-width:720px;margin:18px auto 0;display:flex;align-items:center;
+  justify-content:space-between;gap:18px;flex-wrap:wrap;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);
+  border-radius:6px;padding:18px 24px}
+.cal-select .sel-txt{font-size:15px}
+.cal-select .sel-txt b{font-family:"Fraunces",serif;color:var(--gold-soft);font-weight:600}
+.cal-note{text-align:center;color:rgba(255,255,255,.4);font-size:12.5px;margin-top:20px;
+  font-family:"Space Mono",monospace;letter-spacing:.04em}
+
+/* ============================================================
+   INQUIRE
+   ============================================================ */
+.inquire{background:var(--travertine);padding:100px 0}
+.inq-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+.inq-left h2{margin-bottom:.5em}
+.inq-left p{color:var(--slate)}
+.contact-card{margin-top:28px;border-top:1px solid var(--line);padding-top:26px;display:grid;gap:18px}
+.contact-row{display:flex;gap:14px;align-items:center}
+.contact-row .ic{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;
+  background:var(--navy);color:var(--gold-soft)}
+.contact-row .ic svg{width:19px;height:19px}
+.contact-row .t small{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--slate);display:block}
+.contact-row .t a,.contact-row .t span{font-size:16px;color:var(--navy);font-weight:600}
+
+.form{background:var(--ivory);border:1px solid var(--line);border-radius:6px;padding:34px}
+.form .eyebrow{display:block;margin-bottom:20px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:7px}
+.field input,.field textarea{
+  width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:3px;
+  background:#fff;font-family:inherit;font-size:15px;color:var(--ink);transition:.2s}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(196,154,26,.14)}
+.field textarea{resize:vertical;min-height:104px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-note{font-size:12.5px;color:var(--slate);margin-top:14px;text-align:center}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{background:var(--navy-deep);color:rgba(255,255,255,.7);padding:64px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px}
+footer .brand{margin-bottom:16px}
+footer .fdesc{max-width:38ch;font-size:14.5px}
+.fcol h4{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold-soft);margin:0 0 16px}
+.fcol a{display:block;color:rgba(255,255,255,.7);font-size:14.5px;padding:5px 0;transition:.2s}
+.fcol a:hover{color:#fff}
+.foot-base{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:12.5px;color:rgba(255,255,255,.45)}
+
+/* ============================================================
+   LIGHTBOX
+   ============================================================ */
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(11,18,33,.95);
+  display:none;align-items:center;justify-content:center;padding:40px}
+.lightbox.on{display:flex}
+.lb-img{max-width:92vw;max-height:82vh;object-fit:contain;border-radius:3px;
+  box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lb-close,.lb-prev,.lb-next{position:absolute;background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.25);color:#fff;width:52px;height:52px;border-radius:50%;
+  display:grid;place-items:center;font-size:22px;transition:.25s}
+.lb-close:hover,.lb-prev:hover,.lb-next:hover{background:var(--gold);color:var(--navy-deep);border-color:var(--gold)}
+.lb-close{top:26px;right:26px}
+.lb-prev{left:26px;top:50%;transform:translateY(-50%)}
+.lb-next{right:26px;top:50%;transform:translateY(-50%)}
+.lb-cap{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:rgba(255,255,255,.75);
+  font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+
+/* ============================================================
+   REVEAL
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:960px){
+  .intro-grid{grid-template-columns:1fr;gap:40px}
+  .explorer{grid-template-columns:1fr}
+  .amen-tabs{flex-direction:row;overflow-x:auto}
+  .amen-tab{flex:none;flex-direction:column;gap:8px;min-width:130px;text-align:center;border-bottom:0;
+    border-right:1px solid rgba(255,255,255,.08)}
+  .amen-tab::before{top:auto;bottom:0;left:0;right:0;width:auto;height:3px;transform:scaleX(0)}
+  .amen-tab.active::before{transform:scaleX(1)}
+  .amen-view{grid-template-columns:1fr;position:relative}
+  .amen-view:not(.on){display:none}
+  .amen-photo{height:240px}
+  .amen-panel{min-height:0}
+  .grid{columns:2}
+  .inq-grid{grid-template-columns:1fr;gap:44px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .wrap{padding:0 20px}
+  .nav-links{display:none}
+  .nav-links.open{display:flex;position:absolute;top:74px;left:0;right:0;
+    flex-direction:column;background:var(--navy-deep);padding:22px 24px;gap:18px;
+    border-bottom:1px solid rgba(255,255,255,.1)}
+  .nav-toggle{display:block}
+  .scoreboard{grid-template-columns:1fr 1fr}
+  .score{border-left:1px solid rgba(255,255,255,.12)!important;padding-left:20px!important}
+  .score:nth-child(odd){border-left:0!important;padding-left:0!important}
+  .grid{columns:1}
+  .two{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .chips{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important}
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="VacationTennisHouse home">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M5 5c4 3 4 11 0 14M19 5c-4 3-4 11 0 14"/></svg>
+      </span>
+      <span>
+        <b>VacationTennisHouse</b>
+        <span>Boca Raton · Private Estate</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#tour">Tour</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#availability">Availability</a>
+      <a href="#inquire" class="btn btn-gold">Inquire</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="top">
+  <div class="hero-bg">
+    <img src="images/pool-tennis-view.jpg" alt="Resort-style pool and private red-clay tennis court framed by royal palms" />
+  </div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Boca Raton · Woodfield Country Club Area</span>
+    <h1>Your own <span class="ul">clay court.</span> Your own resort.</h1>
+    <p class="lede">A private single-story estate with a genuine red-clay tennis court, a heated pool and spa, and nearly an acre of palm-lined, walled-in grounds — all to yourselves.</p>
+    <div class="hero-cta">
+      <a href="#availability" class="btn btn-gold">Check availability</a>
+      <a href="#amenities" class="btn btn-ghost">See the amenities</a>
+    </div>
+    <div class="scoreboard">
+      <div class="score"><div class="k">The Draw</div><div class="v">Red-Clay Court</div></div>
+      <div class="score"><div class="k">Screening Room</div><div class="v">Home Theater</div></div>
+      <div class="score"><div class="k">Waterline</div><div class="v">Pool + Spa</div></div>
+      <div class="score"><div class="k">The Grounds</div><div class="v">≈ 1 Private Acre</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== INTRO ===================== -->
+<section class="intro">
+  <div class="wrap intro-grid">
+    <div class="reveal">
+      <span class="eyebrow">The Property</span>
+      <h2>A rare kind of privacy, ten minutes from the beach.</h2>
+      <p class="lead">Tucked behind mature hedges and towering royal palms, this Mediterranean-style home lives like a private club. Step outside to a travertine deck that wraps a swimming pool and raised spa, then follow the lawn back to your own regulation red-clay court — lit for evening sets.</p>
+      <p class="sub">Inside, it's just as dialed-in: a chef's kitchen with a double island opens to a great room built for the whole group, there's a dedicated home theater for movie nights and a private gym for staying on routine — plus a whole-home generator so a Florida storm never interrupts the fun.</p>
+    </div>
+    <div class="glance reveal">
+      <span class="eyebrow">At a glance</span>
+      <div class="chips" id="chips"><!-- filled by JS from CONFIG --></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VIDEO TOUR ===================== -->
+<section class="video" id="tour">
+  <div class="wrap">
+    <span class="eyebrow reveal">Video Tour</span>
+    <h2 class="reveal">See it in motion.</h2>
+    <p class="sub reveal">A full walk-through of the grounds, the court, the pool, and the house — the best way to feel the space before you arrive.</p>
+    <div class="video-frame reveal" id="videoFrame" role="button" tabindex="0" aria-label="Play the video tour">
+      <video id="tourVideo" preload="none" playsinline controls
+             poster="images/aerial-court-01.jpg"
+             aria-label="VacationTennisHouse property tour">
+        <source src="video/tour.mp4" type="video/mp4">
+        Your browser doesn't support embedded video.
+        <a href="video/tour.mp4">Download the tour video</a> instead.
+      </video>
+      <button class="video-play" aria-label="Play video"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+    </div>
+    <div class="video-badge reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      Full property walk-through
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AMENITIES EXPLORER ===================== -->
+<section class="amen" id="amenities">
+  <div class="wrap">
+    <div class="amen-head reveal">
+      <div>
+        <span class="eyebrow">Amenities</span>
+        <h2>Everything a getaway wants.</h2>
+      </div>
+      <p>Pick a category to explore what makes each part of the property special. Every image opens larger in the gallery below.</p>
+    </div>
+
+    <div class="explorer reveal">
+      <div class="amen-tabs" id="amenTabs"><!-- tabs via JS --></div>
+      <div class="amen-panel" id="amenPanel"><!-- views via JS --></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GALLERY ===================== -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="gal-head reveal">
+      <span class="eyebrow">Gallery</span>
+      <h2>Take the full tour.</h2>
+      <p>Filter by area, then tap any photo to view it full-screen. More photos are added as the seasons change.</p>
+    </div>
+    <div class="filters reveal" id="filters">
+      <button class="filter active" data-f="all">All</button>
+      <button class="filter" data-f="tennis">Tennis</button>
+      <button class="filter" data-f="pool">Pool &amp; Spa</button>
+      <button class="filter" data-f="bedrooms">Bedrooms</button>
+      <button class="filter" data-f="interior">Interiors</button>
+      <button class="filter" data-f="theater">Theater</button>
+      <button class="filter" data-f="gym">Gym</button>
+      <button class="filter" data-f="grounds">The Grounds</button>
+    </div>
+    <div class="grid reveal" id="grid"><!-- tiles via JS --></div>
+  </div>
+</section>
+
+<!-- ===================== AVAILABILITY ===================== -->
+<section class="avail" id="availability">
+  <div class="wrap">
+    <div class="avail-head reveal">
+      <span class="eyebrow">Availability</span>
+      <h2>Find your dates.</h2>
+      <p>Open nights are selectable. Pick your check-in and check-out, and we'll confirm rates and the minimum stay for your season.</p>
+    </div>
+
+    <div class="cal-shell reveal">
+      <div class="cal-top">
+        <div class="m" id="calMonth">Month</div>
+        <div class="cal-nav">
+          <button id="calPrev" aria-label="Previous month">‹</button>
+          <button id="calNext" aria-label="Next month">›</button>
+        </div>
+      </div>
+      <div class="cal-grid">
+        <div class="dow"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+        <div class="days" id="calDays"></div>
+      </div>
+      <div class="cal-legend">
+        <span class="leg"><i class="a"></i>Available</span>
+        <span class="leg"><i class="b"></i>Booked</span>
+        <span class="leg"><i class="s"></i>Your dates</span>
+      </div>
+    </div>
+
+    <div class="cal-select reveal">
+      <div class="sel-txt" id="selTxt">Select a check-in date to begin.</div>
+      <button class="btn btn-gold" id="addDates" disabled>Add these dates to my inquiry</button>
+    </div>
+    <p class="cal-note">Dates shown reflect current availability. We'll confirm rates and minimum stay by email.</p>
+  </div>
+</section>
+
+<!-- ===================== INQUIRE ===================== -->
+<section class="inquire" id="inquire">
+  <div class="wrap inq-grid">
+    <div class="inq-left reveal">
+      <span class="eyebrow">Inquire</span>
+      <h2>Let's get you on the court.</h2>
+      <p>Tell us your dates and your group, and we'll come back with availability, rates, and the minimum stay for your season. Questions of any kind are welcome.</p>
+      <div class="contact-card">
+        <div class="contact-row">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <div class="t"><small>Email</small><a href="mailto:vacationtennishouse@gmail.com">vacationtennishouse@gmail.com</a></div>
+        </div>
+        <div class="contact-row">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <div class="t"><small>Location</small><span>Boca Raton, Florida</span></div>
+        </div>
+        <div class="contact-row">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div class="t"><small>Response</small><span>Usually within a day</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form reveal">
+      <span class="eyebrow">Send an inquiry</span>
+      <div class="field">
+        <label for="fName">Your name</label>
+        <input id="fName" type="text" placeholder="First and last name" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="fEmail">Email</label>
+        <input id="fEmail" type="email" placeholder="you@email.com" autocomplete="email" />
+      </div>
+      <div class="two">
+        <div class="field">
+          <label for="fIn">Check-in</label>
+          <input id="fIn" type="date" />
+        </div>
+        <div class="field">
+          <label for="fOut">Check-out</label>
+          <input id="fOut" type="date" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="fGuests">Guests</label>
+        <input id="fGuests" type="number" min="1" placeholder="e.g. 6" />
+      </div>
+      <div class="field">
+        <label for="fMsg">Message</label>
+        <textarea id="fMsg" placeholder="Tell us about your trip — occasion, any questions, and whether you'd like to play some tennis while you're here."></textarea>
+      </div>
+      <button class="btn btn-navy btn-block" id="sendBtn">Email my inquiry</button>
+      <p class="form-note">Opens your email app addressed to vacationtennishouse@gmail.com with everything filled in.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top">
+          <span class="mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M5 5c4 3 4 11 0 14M19 5c-4 3-4 11 0 14"/></svg>
+          </span>
+          <span><b>VacationTennisHouse</b><span>Boca Raton · Private Estate</span></span>
+        </a>
+        <p class="fdesc">A private Boca Raton estate with a red-clay court, resort pool &amp; spa, and an acre of palm-lined grounds — reserved for one group at a time.</p>
+      </div>
+      <div class="fcol">
+        <h4>Explore</h4>
+        <a href="#tour">Video Tour</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#availability">Availability</a>
+        <a href="#inquire">Inquire</a>
+      </div>
+      <div class="fcol">
+        <h4>Contact</h4>
+        <a href="mailto:vacationtennishouse@gmail.com">vacationtennishouse@gmail.com</a>
+        <a href="#availability">Check your dates</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© <span id="yr"></span> VacationTennisHouse. All rights reserved.</span>
+      <span>Boca Raton, Florida</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== LIGHTBOX ===================== -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+  <img class="lb-img" id="lbImg" src="" alt="" />
+  <button class="lb-next" id="lbNext" aria-label="Next">›</button>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script>
+/* ============================================================
+   CONFIG  —  EDIT EVERYTHING HERE
+   ------------------------------------------------------------
+   This is the only block you need to touch to update the site:
+   property details, "at a glance" numbers, contact email, and
+   the booked dates on the calendar.
+   ============================================================ */
+const CONFIG = {
+  email: "vacationtennishouse@gmail.com",
+
+  /* ---------------------------------------------------------------
+     "At a glance" — the four headline features.
+     `n` is the big line, `l` is the small caps label underneath.
+
+     >>> Want bed/bath/sleeps here instead? <<<
+     Swap any entry, e.g. { n: "4", l: "Bedrooms" }.
+     They were left out deliberately rather than guessed.
+     --------------------------------------------------------------- */
+  glance: [
+    { n: "Pool",     l: "Heated Swimming",
+      i: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18c1.4 0 1.4-1.2 2.8-1.2S7.2 18 8.6 18s1.4-1.2 2.8-1.2S12.8 18 14.2 18s1.4-1.2 2.8-1.2S18.4 18 19.8 18M3 13.5c1.4 0 1.4-1.2 2.8-1.2s1.4 1.2 2.8 1.2 1.4-1.2 2.8-1.2 1.4 1.2 2.8 1.2 1.4-1.2 2.8-1.2 1.4 1.2 2.8 1.2"/><path d="M7 11V5.5A1.5 1.5 0 0 1 10 5.5M15 11V5.5"/></svg>' },
+    { n: "Theater",  l: "Private Cinema",
+      i: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4.5" width="19" height="12.5" rx="1.5"/><path d="M8 21h8M12 17v4"/><path d="m10.5 8.2 4 2.55-4 2.55Z"/></svg>' },
+    { n: "Jacuzzi",  l: "Raised Spa",
+      i: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13.5h18v4.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M8 10.5c-1-1 .8-2 0-3M12 10.5c-1-1 .8-2 0-3M16 10.5c-1-1 .8-2 0-3"/></svg>' },
+    { n: "Kitchen",  l: "Chef's, Double Island",
+      i: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 10v11"/><path d="M17 3c-1.4 1-2 2.6-2 4.5S15.6 11 17 12v9"/></svg>' }
+  ],
+
+  /* ---------------------------------------------------------------
+     BOOKED DATES ARE NO LONGER EDITED HERE.
+
+     They now live in `bookings.json`, which the page loads on startup.
+     To change availability, open `admin.html`, click the dates, and
+     download a fresh bookings.json. You never touch this file again.
+
+     The list below is only an emergency fallback, used if bookings.json
+     can't be loaded (e.g. you opened index.html straight off your desktop
+     instead of from a web host). Leave it empty.
+     --------------------------------------------------------------- */
+  bookedFallback: []
+};
+
+/* ============================================================
+   AMENITIES DATA
+   ============================================================ */
+const AMENITIES = [
+  {
+    id:"tennis", tab:"Red-Clay Court",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M5 5c4 3 4 11 0 14M19 5c-4 3-4 11 0 14"/></svg>',
+    img:"images/aerial-court-01.jpg",
+    alt:"Aerial view of the estate showing the private red-clay tennis court, lawn, and pool",
+    h:"A regulation red-clay court, all your own",
+    p:"The centerpiece of the property: a true soft red-clay court, hedged for privacy and lit for evening play. Kept freshly groomed and lined, with shaded court-side seating for spectators between sets.",
+    feats:["Genuine red-clay playing surface","Court lighting for evening matches","Privacy hedging on all sides","Shaded seating for watching play"]
+  },
+  {
+    id:"theater", tab:"Home Theater",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="13" rx="1.5"/><path d="M7 21h10M12 17v4"/><path d="m10 8 4 2.5-4 2.5Z"/></svg>',
+    img:"images/theater-01.jpg",
+    alt:"Dedicated home theater with tiered leather recliners and projector",
+    h:"Movie night, without leaving home",
+    p:"A dedicated cinema room with tiered leather recliners, a big-screen projector, and rich sound-treated walls. Pop some popcorn and settle in — it seats the whole group for game day or a late-night film.",
+    feats:["Tiered leather recliner seating","Projector and big-screen setup","Popcorn machine on hand","Sound-treated, dimmable room"]
+  },
+  {
+    id:"pool", tab:"Pool & Spa",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 18c1.5 0 1.5-1.2 3-1.2S9.5 18 11 18s1.5-1.2 3-1.2S16.5 18 18 18s1.5-1.2 3-1.2"/><path d="M3 13c1.5 0 1.5-1.2 3-1.2S9.5 13 11 13s1.5-1.2 3-1.2S16.5 13 18 13s1.5-1.2 3-1.2"/><path d="M7 10V5a2 2 0 0 1 4 0M15 10V5"/></svg>',
+    img:"images/pool-spa-01.jpg",
+    alt:"Heated swimming pool with raised spa on a travertine deck",
+    h:"Swim, soak, repeat",
+    p:"A generous swimming pool with an elevated spa spills onto a wide travertine deck wrapped by the home on three sides. Loungers in the sun, dining in the shade, and the court just steps beyond.",
+    feats:["Heated pool with raised spa","Expansive travertine sun deck","Loungers and poolside dining","Sheltered on three sides for privacy"]
+  },
+  {
+    id:"bedrooms", tab:"Bedrooms",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 18h18M3 18v2M21 18v2"/><path d="M7 9V7a1 1 0 0 1 1-1h3v3M13 9V6h3a1 1 0 0 1 1 1v2"/></svg>',
+    img:"images/primary-suite-01.jpg",
+    alt:"Expansive primary suite with king bed, sitting area and pool access",
+    h:"A primary suite the size of a lounge",
+    p:"The primary is a retreat in its own right: a king bed, a full sitting area with sofa and TV, a massage chair and exercise bike, an ensuite bath, and French doors that open straight onto the pool deck. Comfortable guest bedrooms round out the sleeping quarters.",
+    feats:["Oversized primary suite with sitting area","Private French doors to the pool deck","Ensuite primary bath","Comfortable guest bedrooms with ample closets","Ceiling fans and blackout curtains throughout"]
+  },
+  {
+    id:"interior", tab:"Kitchen & Living",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21V9l9-6 9 6v12M9 21v-6h6v6"/></svg>',
+    img:"images/kitchen-06.jpg",
+    alt:"Open-plan chef's kitchen with granite double island and great room beyond",
+    h:"A chef's kitchen open to it all",
+    p:"The heart of the home soars under vaulted ceilings: a granite kitchen with a double island, built-in wine storage, double ovens, and pro appliances, flowing into a great room built around an oversized sectional — plus a formal dining table for the whole group.",
+    feats:["Granite double-island kitchen","Double ovens and pro-grade appliances","Built-in wine storage and coffee bar","Great room with oversized sectional","Formal dining for the whole group"]
+  },
+  {
+    id:"gym", tab:"Home Gym",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6.5 6.5 17.5 17.5M4 8l-1.5 1.5a1.5 1.5 0 0 0 0 2L5 14M20 16l1.5-1.5a1.5 1.5 0 0 0 0-2L19 10M8 4l2 2M16 20l-2-2"/></svg>',
+    img:"images/gym-02.jpg",
+    alt:"Private home gym with multi-station weight machine and free weights",
+    h:"Keep your routine on vacation",
+    p:"A private, air-conditioned fitness room with a multi-station weight machine, a full free-weight set, and a mirrored wall — get a workout in before hitting the court or the pool.",
+    feats:["Multi-station weight machine","Free-weight dumbbell set","Full-length mirror","Air-conditioned and private"]
+  },
+  {
+    id:"outdoor", tab:"Outdoor Living",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 11h16M6 11V8a6 6 0 0 1 12 0v3M8 11v9M16 11v9M4 20h16"/></svg>',
+    img:"images/patio-pool-01.jpg",
+    alt:"Covered loggia with dining table, ceiling fans and mounted TV",
+    h:"A loggia made for long evenings",
+    p:"The covered patio runs the length of the pool: cushioned dining, ceiling fans, an outdoor television, and a built-in grill and bar. It's the natural gathering spot from morning coffee to the last match of the night.",
+    feats:["Covered dining for the whole group","Built-in grill and bar seating","Outdoor TV for game days","Ceiling fans and evening lighting"]
+  },
+  {
+    id:"grounds", tab:"Grounds & Comfort",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22V12M12 12c0-3 2-5 5-5 0 3-2 5-5 5ZM12 13c0-3-2-5-5-5 0 3 2 5 5 5Z"/><path d="M8 22h8"/></svg>',
+    img:"images/front-exterior-01.jpg",
+    alt:"Single-story estate across a wide manicured lawn lined with palms",
+    h:"Nearly an acre, worry-free",
+    p:"Arrive down a circular travertine drive onto nearly an acre of private, palm-lined grounds. Inside and out it's built for easy stays: single-story living, a whole-home generator, a full laundry room, and a two-car garage.",
+    feats:["≈1 acre of manicured, hedged grounds","Circular travertine paver drive","Single-story, step-free layout","Whole-home standby generator","Full laundry and two-car garage"]
+  }
+];
+
+/* ============================================================
+   GALLERY DATA  (add new photos here as you get them)
+   cats: any of grounds / pool / tennis / interior
+   ============================================================ */
+const PHOTOS = [
+  {src:"aerial-court-01.jpg",   cap:"Aerial view", cats:["tennis","grounds"]},
+  {src:"pool-tennis-view.jpg",  cap:"Pool & court view", cats:["pool","tennis"]},
+  {src:"tennis-court-01.jpg",   cap:"Red-clay court", cats:["tennis"]},
+  {src:"front-exterior-01.jpg", cap:"Front elevation", cats:["grounds"]},
+  {src:"kitchen-06.jpg",        cap:"Chef's kitchen", cats:["interior"]},
+  {src:"primary-suite-01.jpg",  cap:"Primary suite", cats:["bedrooms"]},
+  {src:"great-room-05.jpg",     cap:"Great room", cats:["interior"]},
+  {src:"theater-01.jpg",        cap:"Home theater", cats:["theater"]},
+  {src:"bedroom-guest2-01.jpg", cap:"Guest bedroom", cats:["bedrooms"]},
+  {src:"primary-suite-03.jpg",  cap:"Primary sitting area", cats:["bedrooms"]},
+  {src:"bedroom-guest1-01.jpg", cap:"Guest bedroom", cats:["bedrooms"]},
+  {src:"primary-suite-02.jpg",  cap:"Primary & pool doors", cats:["bedrooms"]},
+  {src:"bedroom-guest1-02.jpg", cap:"Guest bedroom & closet", cats:["bedrooms"]},
+  {src:"primary-suite-04.jpg",  cap:"Primary suite view", cats:["bedrooms"]},
+  {src:"bedroom-guest2-02.jpg", cap:"Guest bedroom", cats:["bedrooms"]},
+  {src:"bedroom-guest1-03.jpg", cap:"Guest bedroom", cats:["bedrooms"]},
+  {src:"pool-spa-01.jpg",       cap:"Pool & spa", cats:["pool"]},
+  {src:"patio-pool-01.jpg",     cap:"Covered loggia", cats:["pool"]},
+  {src:"kitchen-02.jpg",        cap:"Island & double ovens", cats:["interior"]},
+  {src:"great-room-01.jpg",     cap:"Living room", cats:["interior"]},
+  {src:"gym-02.jpg",            cap:"Home gym", cats:["gym"]},
+  {src:"tennis-court-02.jpg",   cap:"Court & net", cats:["tennis"]},
+  {src:"pool-spa-02.jpg",       cap:"Poolside", cats:["pool"]},
+  {src:"driveway-01.jpg",       cap:"Travertine drive", cats:["grounds"]},
+  {src:"kitchen-05.jpg",        cap:"Wine-storage island", cats:["interior"]},
+  {src:"dining-01.jpg",         cap:"Dining area", cats:["interior"]},
+  {src:"theater-02.jpg",        cap:"Cinema room", cats:["theater"]},
+  {src:"great-room-03.jpg",     cap:"Open living & kitchen", cats:["interior"]},
+  {src:"front-exterior-02.jpg", cap:"Approach", cats:["grounds"]},
+  {src:"patio-pool-02.jpg",     cap:"Loggia & pool", cats:["pool"]},
+  {src:"kitchen-01.jpg",        cap:"Kitchen island & sink", cats:["interior"]},
+  {src:"bath-01.jpg",           cap:"Bath with pool access", cats:["interior"]},
+  {src:"back-exterior-02.jpg",  cap:"Rear grounds", cats:["grounds"]},
+  {src:"pool-patio-01.jpg",     cap:"Courtyard pool", cats:["pool"]},
+  {src:"kitchen-04.jpg",        cap:"Kitchen & breakfast bar", cats:["interior"]},
+  {src:"great-room-02.jpg",     cap:"Great room & kitchen", cats:["interior"]},
+  {src:"dining-02.jpg",         cap:"Dining & open kitchen", cats:["interior"]},
+  {src:"backyard-lawn.jpg",     cap:"Lawn & court seating", cats:["grounds","tennis"]},
+  {src:"patio-pool-03.jpg",     cap:"Spa & deck", cats:["pool"]},
+  {src:"kitchen-03.jpg",        cap:"Cooktop & coffee bar", cats:["interior"]},
+  {src:"great-room-04.jpg",     cap:"Sectional & arched windows", cats:["interior"]},
+  {src:"bath-02.jpg",           cap:"Guest bath", cats:["interior"]},
+  {src:"front-exterior-04.jpg", cap:"Estate & palms", cats:["grounds"]},
+  {src:"driveway-02.jpg",       cap:"Garage & drive", cats:["grounds"]},
+  {src:"front-exterior-03.jpg", cap:"Garage frontage", cats:["grounds"]},
+  {src:"living-formal-01.jpg",  cap:"Formal living & dining", cats:["interior"]},
+  {src:"side-yard.jpg",         cap:"Side walkway", cats:["grounds"]},
+  {src:"back-exterior-01.jpg",  cap:"Standby generator", cats:["grounds"]},
+  {src:"laundry-room.jpg",      cap:"Laundry room", cats:["interior"]}
+];
+
+/* ============================================================
+   BUILD: at-a-glance chips
+   ============================================================ */
+document.getElementById("chips").innerHTML = CONFIG.glance.map(c=>
+  `<div class="chip">${c.i?`<span class="ci">${c.i}</span>`:""}<div class="n">${c.n}</div><div class="l">${c.l}</div></div>`).join("");
+
+/* ============================================================
+   BUILD: amenities explorer
+   ============================================================ */
+const tabsEl = document.getElementById("amenTabs");
+const panelEl = document.getElementById("amenPanel");
+tabsEl.innerHTML = AMENITIES.map((a,i)=>
+  `<button class="amen-tab${i===0?' active':''}" data-i="${i}">
+     <span class="ic">${a.icon}</span><span class="tt">${a.tab}</span>
+   </button>`).join("");
+panelEl.innerHTML = AMENITIES.map((a,i)=>
+  `<div class="amen-view${i===0?' on':''}" data-i="${i}">
+     <div class="amen-photo"><img src="${a.img}" alt="${a.alt}" loading="lazy"></div>
+     <div class="amen-copy">
+       <h3>${a.h}</h3><p>${a.p}</p>
+       <ul class="feat">${a.feats.map(f=>`<li>${f}</li>`).join("")}</ul>
+     </div>
+   </div>`).join("");
+tabsEl.querySelectorAll(".amen-tab").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const i=btn.dataset.i;
+    tabsEl.querySelectorAll(".amen-tab").forEach(b=>b.classList.toggle("active",b===btn));
+    panelEl.querySelectorAll(".amen-view").forEach(v=>v.classList.toggle("on",v.dataset.i===i));
+  });
+});
+
+/* ============================================================
+   BUILD: gallery + filters + lightbox
+   ============================================================ */
+const gridEl=document.getElementById("grid");
+gridEl.innerHTML=PHOTOS.map((p,i)=>
+  `<figure class="tile" data-cats="${p.cats.join(' ')}" data-i="${i}">
+     <img src="images/${p.src}" alt="${p.cap}" loading="lazy">
+     <figcaption class="cap">${p.cap}</figcaption>
+   </figure>`).join("");
+
+document.getElementById("filters").addEventListener("click",e=>{
+  const b=e.target.closest(".filter"); if(!b)return;
+  document.querySelectorAll(".filter").forEach(f=>f.classList.toggle("active",f===b));
+  const f=b.dataset.f;
+  gridEl.querySelectorAll(".tile").forEach(t=>{
+    const show = f==="all" || t.dataset.cats.split(" ").includes(f);
+    t.classList.toggle("hide",!show);
+  });
+});
+
+/* lightbox */
+const lb=document.getElementById("lightbox"),lbImg=document.getElementById("lbImg"),
+      lbCap=document.getElementById("lbCap");
+let visible=[],pos=0;
+function refreshVisible(){visible=[...gridEl.querySelectorAll(".tile:not(.hide)")];}
+function openLB(tile){
+  refreshVisible(); pos=visible.indexOf(tile); showLB();
+  lb.classList.add("on"); lb.setAttribute("aria-hidden","false");
+}
+function showLB(){
+  const i=+visible[pos].dataset.i;
+  lbImg.src="images/"+PHOTOS[i].src; lbImg.alt=PHOTOS[i].cap; lbCap.textContent=PHOTOS[i].cap;
+}
+function closeLB(){lb.classList.remove("on");lb.setAttribute("aria-hidden","true");lbImg.src="";}
+function step(d){pos=(pos+d+visible.length)%visible.length;showLB();}
+gridEl.addEventListener("click",e=>{const t=e.target.closest(".tile");if(t)openLB(t);});
+document.getElementById("lbClose").onclick=closeLB;
+document.getElementById("lbNext").onclick=()=>step(1);
+document.getElementById("lbPrev").onclick=()=>step(-1);
+lb.addEventListener("click",e=>{if(e.target===lb)closeLB();});
+document.addEventListener("keydown",e=>{
+  if(!lb.classList.contains("on"))return;
+  if(e.key==="Escape")closeLB();
+  if(e.key==="ArrowRight")step(1);
+  if(e.key==="ArrowLeft")step(-1);
+});
+
+/* ============================================================
+   BUILD: availability calendar
+   Booked dates load from bookings.json (managed via admin.html).
+   ============================================================ */
+const bookedSet=new Set();
+
+function loadRanges(ranges){
+  bookedSet.clear();
+  (ranges||[]).forEach(r=>{
+    const s=Array.isArray(r)?r[0]:r.from;
+    const e=Array.isArray(r)?r[1]:r.to;
+    if(!s||!e)return;
+    let d=new Date(s+"T00:00"), end=new Date(e+"T00:00");
+    if(isNaN(d)||isNaN(end))return;
+    while(d<=end){bookedSet.add(iso(d));d.setDate(d.getDate()+1);}
+  });
+}
+
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function fmt(d){return d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric"});}
+
+const today=new Date();today.setHours(0,0,0,0);
+const minMonth=new Date(today.getFullYear(),today.getMonth(),1);
+const cal={view:new Date(minMonth),in:null,out:null};
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+const daysEl=document.getElementById("calDays"),
+      monthEl=document.getElementById("calMonth"),
+      selTxt=document.getElementById("selTxt"),
+      addBtn=document.getElementById("addDates");
+
+/* Load bookings.json, then render. Falls back gracefully if unavailable. */
+(async function initBookings(){
+  try{
+    const res=await fetch("bookings.json",{cache:"no-store"});
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    const data=await res.json();
+    loadRanges(data.bookings);
+  }catch(err){
+    console.warn("bookings.json not loaded, using fallback:",err.message);
+    loadRanges(CONFIG.bookedFallback);
+  }
+  renderCal();
+})();
+
+function renderCal(){
+  monthEl.textContent=MONTHS[cal.view.getMonth()]+" "+cal.view.getFullYear();
+  document.getElementById("calPrev").disabled =
+    (cal.view.getFullYear()===minMonth.getFullYear() && cal.view.getMonth()===minMonth.getMonth());
+  const first=new Date(cal.view.getFullYear(),cal.view.getMonth(),1);
+  const start=first.getDay(), total=new Date(cal.view.getFullYear(),cal.view.getMonth()+1,0).getDate();
+  let html="";
+  for(let i=0;i<start;i++)html+=`<div class="day empty"></div>`;
+  for(let dnum=1;dnum<=total;dnum++){
+    const d=new Date(cal.view.getFullYear(),cal.view.getMonth(),dnum);
+    const key=iso(d); let cls="day",click="";
+    if(d<today){cls+=" past";}
+    else if(bookedSet.has(key)){cls+=" booked";}
+    else{
+      cls+=" free"; click=`data-k="${key}"`;
+      if(cal.in&&key===cal.in)cls+=" selected";
+      if(cal.out&&key===cal.out)cls+=" selected";
+      if(cal.in&&cal.out&&key>cal.in&&key<cal.out)cls+=" in-range";
+    }
+    html+=`<div class="${cls}" ${click}>${dnum}</div>`;
+  }
+  daysEl.innerHTML=html;
+  daysEl.querySelectorAll(".day.free").forEach(el=>el.addEventListener("click",()=>pick(el.dataset.k)));
+}
+function rangeClear(a,b){ // true if no booked night between a and b (exclusive of b as checkout)
+  let d=new Date(a+"T00:00"),end=new Date(b+"T00:00");
+  while(d<end){if(bookedSet.has(iso(d)))return false;d.setDate(d.getDate()+1);}
+  return true;
+}
+function pick(key){
+  if(!cal.in || (cal.in&&cal.out)){cal.in=key;cal.out=null;}
+  else if(key<=cal.in){cal.in=key;cal.out=null;}
+  else if(!rangeClear(cal.in,key)){cal.in=key;cal.out=null;}   // booked night in between → restart
+  else{cal.out=key;}
+  updateSel(); renderCal();
+}
+function updateSel(){
+  if(cal.in&&cal.out){
+    const nights=Math.round((new Date(cal.out)-new Date(cal.in))/86400000);
+    selTxt.innerHTML=`<b>${fmt(new Date(cal.in+"T00:00"))}</b> → <b>${fmt(new Date(cal.out+"T00:00"))}</b> · ${nights} night${nights>1?"s":""}`;
+    addBtn.disabled=false;
+  }else if(cal.in){
+    selTxt.innerHTML=`Check-in <b>${fmt(new Date(cal.in+"T00:00"))}</b> — now pick a check-out date.`;
+    addBtn.disabled=true;
+  }else{
+    selTxt.textContent="Select a check-in date to begin.";
+    addBtn.disabled=true;
+  }
+}
+document.getElementById("calPrev").onclick=()=>{cal.view.setMonth(cal.view.getMonth()-1);renderCal();};
+document.getElementById("calNext").onclick=()=>{cal.view.setMonth(cal.view.getMonth()+1);renderCal();};
+addBtn.onclick=()=>{
+  if(cal.in)document.getElementById("fIn").value=cal.in;
+  if(cal.out)document.getElementById("fOut").value=cal.out;
+  document.getElementById("inquire").scrollIntoView({behavior:"smooth"});
+  setTimeout(()=>document.getElementById("fName").focus(),600);
+};
+
+/* ============================================================
+   Inquiry → mailto
+   ============================================================ */
+document.getElementById("sendBtn").addEventListener("click",()=>{
+  const v=id=>document.getElementById(id).value.trim();
+  const name=v("fName"),email=v("fEmail"),ci=v("fIn"),co=v("fOut"),g=v("fGuests"),msg=v("fMsg");
+  const subject=`Rental inquiry${ci?` — ${ci}${co?` to ${co}`:""}`:""}${name?` (${name})`:""}`;
+  const body=
+`Hi VacationTennisHouse team,
+
+I'd like to inquire about staying at the property.
+
+Name:      ${name||"—"}
+Email:     ${email||"—"}
+Check-in:  ${ci||"—"}
+Check-out: ${co||"—"}
+Guests:    ${g||"—"}
+
+${msg||""}
+
+Thank you!`;
+  window.location.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+});
+
+/* ============================================================
+   Video tour — self-hosted, click-to-play (preload="none" keeps
+   the page fast; the file only downloads once someone hits play)
+   ============================================================ */
+const vf=document.getElementById("videoFrame");
+const tv=document.getElementById("tourVideo");
+function playVideo(){
+  if(vf.classList.contains("playing"))return;
+  vf.classList.add("playing");
+  tv.play().catch(()=>{ /* if autoplay is blocked, the native controls remain */ });
+}
+vf.addEventListener("click",e=>{
+  // once playing, let clicks reach the native video controls
+  if(vf.classList.contains("playing"))return;
+  e.preventDefault(); playVideo();
+});
+vf.addEventListener("keydown",e=>{
+  if(vf.classList.contains("playing"))return;
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();playVideo();}
+});
+tv.addEventListener("play",()=>vf.classList.add("playing"));
+
+/* ============================================================
+   Nav behaviour + reveal + year
+   ============================================================ */
+const nav=document.getElementById("nav");
+addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>40),{passive:true});
+nav.classList.toggle("solid",scrollY>40);
+const links=document.getElementById("navLinks");
+document.getElementById("navToggle").onclick=()=>links.classList.toggle("open");
+links.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>links.classList.remove("open")));
+
+const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+document.getElementById("yr").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>

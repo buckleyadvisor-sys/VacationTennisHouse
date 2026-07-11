@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Booking Manager — VacationTennisHouse</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#1B2A4A; --navy-deep:#131F38; --gold:#C49A1A; --gold-soft:#D9B84E;
+  --clay:#B9532E; --clay-soft:#CD6C46; --travertine:#ECE3D2; --ivory:#FAF7F0;
+  --ink:#2A3346; --slate:#5A6478; --line:rgba(27,42,74,.14);
+  --green:#2E7D5B;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hanken Grotesk",system-ui,sans-serif;background:var(--navy-deep);
+  color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* header */
+header{background:var(--navy);border-bottom:1px solid rgba(255,255,255,.1);padding:20px 0}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;color:#fff}
+.brand .mark{width:34px;height:34px;flex:none;border:1.5px solid var(--gold);border-radius:50%;
+  display:grid;place-items:center;color:var(--gold)}
+.brand .mark svg{width:18px;height:18px}
+.brand b{font-family:"Fraunces",serif;font-weight:600;font-size:17px;display:block}
+.brand span{font-family:"Space Mono",monospace;font-size:9px;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--gold-soft);display:block;margin-top:-2px}
+.status{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.55)}
+
+/* layout */
+main{padding:34px 0 70px}
+.cols{display:grid;grid-template-columns:1fr 400px;gap:26px;align-items:start}
+
+.card{background:var(--ivory);border-radius:8px;padding:24px;border:1px solid rgba(0,0,0,.06)}
+.card h2{font-family:"Fraunces",serif;font-size:20px;margin:0 0 4px;color:var(--navy);font-weight:600}
+.card .sub{font-size:13.5px;color:var(--slate);margin:0 0 18px}
+
+/* calendar */
+.cal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cal-top .m{font-family:"Fraunces",serif;font-size:20px;color:var(--navy)}
+.cal-nav{display:flex;gap:7px}
+.cal-nav button{width:36px;height:36px;border:1px solid var(--line);background:#fff;color:var(--navy);
+  border-radius:4px;font-size:15px;cursor:pointer;transition:.2s}
+.cal-nav button:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;
+  font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.08em;
+  color:var(--slate);padding-bottom:7px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+  grid-auto-rows:52px;gap:5px;align-items:stretch}
+.day{height:52px;max-height:52px;min-width:0;box-sizing:border-box;
+  display:flex;align-items:center;justify-content:center;border-radius:4px;font-size:14px;
+  font-variant-numeric:tabular-nums;border:1px solid var(--line);background:#fff;
+  cursor:pointer;transition:.12s;user-select:none;position:relative}
+.day:hover{border-color:var(--navy)}
+.day.empty{visibility:hidden}
+.day.past{background:#f1eee7;color:#bbb4a6;cursor:not-allowed;border-color:transparent}
+.day.booked{background:var(--clay);color:#fff;border-color:var(--clay);font-weight:600}
+.day.booked:hover{background:var(--clay-soft)}
+.day.pending{background:var(--gold);color:var(--navy-deep);border-color:var(--gold);font-weight:700}
+.day.today::after{content:"";position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;
+  background:var(--navy)}
+.day.booked.today::after,.day.pending.today::after{background:#fff}
+
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.leg{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--slate);
+  font-family:"Space Mono",monospace}
+.leg i{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
+.leg .free{background:#fff}
+.leg .bk{background:var(--clay);border-color:var(--clay)}
+.leg .pd{background:var(--gold);border-color:var(--gold)}
+
+.hint{margin-top:16px;background:#fff;border:1px dashed var(--line);border-radius:6px;
+  padding:12px 14px;font-size:13px;color:var(--slate)}
+.hint b{color:var(--navy)}
+
+/* right column */
+.side{display:grid;gap:20px}
+.rangebox{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:12px;font-weight:600;color:var(--navy);margin-bottom:5px}
+input[type=date],input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line);
+  border-radius:5px;font-family:inherit;font-size:14px;background:#fff;color:var(--ink)}
+input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(196,154,26,.15)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;
+  border-radius:5px;font-weight:600;font-size:14px;border:1px solid transparent;cursor:pointer;
+  transition:.2s var(--ease);font-family:inherit}
+.btn-gold{background:var(--gold);color:var(--navy-deep);border-color:var(--gold)}
+.btn-gold:hover{background:var(--gold-soft)}
+.btn-navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn-navy:hover{background:var(--navy-deep)}
+.btn-ghost{background:#fff;color:var(--navy);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--navy)}
+.btn-block{width:100%}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* booking list */
+.blist{display:grid;gap:9px;max-height:300px;overflow-y:auto;margin-top:4px}
+.bitem{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:#fff;border:1px solid var(--line);border-left:3px solid var(--clay);
+  border-radius:5px;padding:10px 12px}
+.bitem .d{font-size:13.5px;color:var(--navy);font-weight:600;line-height:1.3}
+.bitem .n{font-size:12px;color:var(--slate)}
+.bitem .nights{font-family:"Space Mono",monospace;font-size:10.5px;color:var(--slate);
+  letter-spacing:.06em;text-transform:uppercase}
+.bitem button{border:0;background:transparent;color:var(--slate);cursor:pointer;font-size:17px;
+  padding:2px 6px;border-radius:4px;line-height:1}
+.bitem button:hover{background:#fbeae4;color:var(--clay)}
+.empty-note{font-size:13px;color:var(--slate);text-align:center;padding:22px 10px;
+  background:#fff;border:1px dashed var(--line);border-radius:6px}
+
+/* save panel */
+.save{background:var(--navy);color:#fff;border-radius:8px;padding:22px}
+.save h2{font-family:"Fraunces",serif;font-size:19px;margin:0 0 4px;color:#fff;font-weight:600}
+.save p{font-size:13px;color:rgba(255,255,255,.7);margin:0 0 16px}
+.save .steps{font-size:13px;color:rgba(255,255,255,.85);margin:14px 0 0;padding-left:18px}
+.save .steps li{margin-bottom:6px}
+.save .steps b{color:var(--gold-soft)}
+.saved-flash{display:none;margin-top:12px;background:rgba(46,125,91,.25);border:1px solid var(--green);
+  color:#d6f2e5;border-radius:5px;padding:10px 12px;font-size:13px}
+.saved-flash.on{display:block}
+
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.toolbar .btn{flex:1;min-width:120px}
+
+/* mobile */
+@media(max-width:900px){
+  .cols{grid-template-columns:1fr}
+  .side{order:2}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <div class="brand">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M5 5c4 3 4 11 0 14M19 5c-4 3-4 11 0 14"/></svg></span>
+      <span><b>Booking Manager</b><span>Private · Not part of the public site</span></span>
+    </div>
+    <div class="status" id="status">Loading current bookings…</div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap cols">
+
+    <!-- ===== CALENDAR ===== -->
+    <section class="card">
+      <h2>Click dates to block them</h2>
+      <p class="sub">Click any open day to mark it booked. Click a booked day to free it up again. Or use the date range on the right to block a whole stay at once.</p>
+
+      <div class="cal-top">
+        <div class="m" id="calMonth">—</div>
+        <div class="cal-nav">
+          <button id="prev" aria-label="Previous month">‹</button>
+          <button id="today" title="Jump to this month" style="width:auto;padding:0 12px;font-size:12px;font-family:'Space Mono',monospace">TODAY</button>
+          <button id="next" aria-label="Next month">›</button>
+        </div>
+      </div>
+
+      <div class="dow"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+      <div class="days" id="days"></div>
+
+      <div class="legend">
+        <span class="leg"><i class="free"></i>Open</span>
+        <span class="leg"><i class="bk"></i>Booked</span>
+        <span class="leg"><i class="pd"></i>Selecting</span>
+      </div>
+
+      <div class="hint">
+        <b>Tip:</b> to block a long stay, set the check-in and check-out on the right and press <b>Block these dates</b>. It's faster than clicking 14 days one at a time.
+      </div>
+    </section>
+
+    <!-- ===== SIDE ===== -->
+    <div class="side">
+
+      <section class="card">
+        <h2>Block a stay</h2>
+        <p class="sub">Both dates are included in the block.</p>
+        <div class="rangebox">
+          <div class="row">
+            <div>
+              <label for="from">First night</label>
+              <input type="date" id="from">
+            </div>
+            <div>
+              <label for="to">Last night</label>
+              <input type="date" id="to">
+            </div>
+          </div>
+          <div>
+            <label for="who">Label (optional — for your eyes only)</label>
+            <input type="text" id="who" placeholder="e.g. Dubai family, or Personal use">
+          </div>
+          <button class="btn btn-navy btn-block" id="addRange">Block these dates</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Current bookings <span id="count" style="color:var(--slate);font-weight:400"></span></h2>
+        <p class="sub">These dates show as unavailable to guests.</p>
+        <div class="blist" id="blist"></div>
+      </section>
+
+      <section class="save">
+        <h2>Publish your changes</h2>
+        <p>Your edits aren't live yet. Download the file, then upload it to your site.</p>
+        <button class="btn btn-gold btn-block" id="download">⬇ Download bookings.json</button>
+        <ol class="steps">
+          <li>Press the button above — it saves <b>bookings.json</b>.</li>
+          <li>Go to your Netlify site → <b>Deploys</b>.</li>
+          <li>Drag the new <b>bookings.json</b> onto the deploy area.</li>
+          <li>Done — the calendar updates within seconds.</li>
+        </ol>
+        <div class="saved-flash" id="flash">Downloaded. Now upload it to your host to go live.</div>
+
+        <div class="toolbar">
+          <button class="btn btn-ghost" id="reload">Reload from site</button>
+          <button class="btn btn-ghost" id="clearall">Clear all</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<script>
+/* ============================================================
+   Booking Manager
+   Edits a list of booked date ranges and exports bookings.json,
+   which the public site reads to grey out unavailable dates.
+   ============================================================ */
+
+let bookings = [];   // [{from:"YYYY-MM-DD", to:"YYYY-MM-DD", label:"..."}]
+let dirty = false;
+
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const today=new Date(); today.setHours(0,0,0,0);
+const view=new Date(today.getFullYear(),today.getMonth(),1);
+
+const $=id=>document.getElementById(id);
+
+/* ---------- date helpers ---------- */
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parse=s=>{const d=new Date(s+"T00:00");d.setHours(0,0,0,0);return d;};
+const pretty=s=>parse(s).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+const nightsBetween=(a,b)=>Math.round((parse(b)-parse(a))/86400000)+1;
+
+/* Set of every blocked day, rebuilt whenever bookings change */
+let blocked=new Set();
+function rebuild(){
+  blocked=new Set();
+  bookings.forEach(b=>{
+    let d=parse(b.from), end=parse(b.to);
+    while(d<=end){ blocked.add(iso(d)); d.setDate(d.getDate()+1); }
+  });
+}
+
+/* Merge overlapping/adjacent ranges so the list stays tidy */
+function normalize(){
+  if(!bookings.length) return;
+  // expand to days, then re-collapse into contiguous runs, keeping labels
+  const labelFor={};
+  bookings.forEach(b=>{
+    let d=parse(b.from), end=parse(b.to);
+    while(d<=end){ const k=iso(d); if(b.label && !labelFor[k]) labelFor[k]=b.label; d.setDate(d.getDate()+1); }
+  });
+  const all=[...blocked].sort();
+  const out=[];
+  let start=null, prev=null;
+  all.forEach(k=>{
+    if(start===null){ start=k; prev=k; return; }
+    const nxt=parse(prev); nxt.setDate(nxt.getDate()+1);
+    if(iso(nxt)===k){ prev=k; }
+    else { out.push({from:start,to:prev,label:labelFor[start]||""}); start=k; prev=k; }
+  });
+  if(start!==null) out.push({from:start,to:prev,label:labelFor[start]||""});
+  bookings=out;
+}
+
+function markDirty(){
+  dirty=true;
+  $("status").textContent="Unsaved changes";
+  $("status").style.color="#D9B84E";
+}
+
+/* ---------- calendar ---------- */
+function render(){
+  $("calMonth").textContent=MONTHS[view.getMonth()]+" "+view.getFullYear();
+  const first=new Date(view.getFullYear(),view.getMonth(),1);
+  const lead=first.getDay();
+  const total=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+
+  let html="";
+  for(let i=0;i<lead;i++) html+='<div class="day empty"></div>';
+  for(let n=1;n<=total;n++){
+    const d=new Date(view.getFullYear(),view.getMonth(),n);
+    const k=iso(d);
+    let cls="day";
+    if(d<today) cls+=" past";
+    else if(blocked.has(k)) cls+=" booked";
+    if(k===iso(today)) cls+=" today";
+    const clickable = d>=today ? `data-k="${k}"` : "";
+    html+=`<div class="${cls}" ${clickable} title="${k}">${n}</div>`;
+  }
+  $("days").innerHTML=html;
+
+  $("days").querySelectorAll("[data-k]").forEach(el=>{
+    el.onclick=()=>toggleDay(el.dataset.k);
+  });
+
+  renderList();
+}
+
+/* Toggle one day on/off */
+function toggleDay(k){
+  if(blocked.has(k)) unblockDay(k);
+  else {
+    bookings.push({from:k,to:k,label:""});
+    rebuild(); normalize(); rebuild();
+  }
+  markDirty(); render();
+}
+
+/* Remove a single day, splitting its range if needed */
+function unblockDay(k){
+  const out=[];
+  bookings.forEach(b=>{
+    if(k<b.from || k>b.to){ out.push(b); return; }
+    // day falls inside this range → split around it
+    const before=parse(k); before.setDate(before.getDate()-1);
+    const after=parse(k);  after.setDate(after.getDate()+1);
+    if(iso(before)>=b.from) out.push({from:b.from,to:iso(before),label:b.label});
+    if(iso(after)<=b.to)    out.push({from:iso(after),to:b.to,label:b.label});
+  });
+  bookings=out; rebuild();
+}
+
+/* ---------- range add ---------- */
+$("addRange").onclick=()=>{
+  const f=$("from").value, t=$("to").value, label=$("who").value.trim();
+  if(!f||!t){ alert("Please pick both a first night and a last night."); return; }
+  if(t<f){ alert("The last night can't be before the first night."); return; }
+  bookings.push({from:f,to:t,label});
+  rebuild(); normalize(); rebuild();
+  $("from").value=""; $("to").value=""; $("who").value="";
+  markDirty(); render();
+};
+
+/* ---------- booking list ---------- */
+function renderList(){
+  const list=$("blist");
+  const upcoming=[...bookings].sort((a,b)=>a.from.localeCompare(b.from));
+  $("count").textContent = bookings.length ? `(${bookings.length})` : "";
+
+  if(!upcoming.length){
+    list.innerHTML=`<div class="empty-note">No dates blocked.<br>Every date shows as open to guests.</div>`;
+    return;
+  }
+  list.innerHTML=upcoming.map((b,i)=>{
+    const n=nightsBetween(b.from,b.to);
+    const range = b.from===b.to ? pretty(b.from) : `${pretty(b.from)} → ${pretty(b.to)}`;
+    return `<div class="bitem">
+      <div>
+        <div class="d">${range}</div>
+        <div class="nights">${n} night${n>1?"s":""}</div>
+        ${b.label?`<div class="n">${b.label.replace(/</g,"&lt;")}</div>`:""}
+      </div>
+      <button data-del="${b.from}|${b.to}" title="Remove">✕</button>
+    </div>`;
+  }).join("");
+
+  list.querySelectorAll("[data-del]").forEach(btn=>{
+    btn.onclick=()=>{
+      const [f,t]=btn.dataset.del.split("|");
+      bookings=bookings.filter(b=>!(b.from===f&&b.to===t));
+      rebuild(); markDirty(); render();
+    };
+  });
+}
+
+/* ---------- nav ---------- */
+$("prev").onclick=()=>{view.setMonth(view.getMonth()-1);render();};
+$("next").onclick=()=>{view.setMonth(view.getMonth()+1);render();};
+$("today").onclick=()=>{view.setFullYear(today.getFullYear(),today.getMonth(),1);render();};
+
+/* ---------- load / save ---------- */
+async function loadFromSite(){
+  try{
+    const res=await fetch("bookings.json?ts="+Date.now(),{cache:"no-store"});
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    const data=await res.json();
+    bookings=(data.bookings||[]).map(b=>Array.isArray(b)
+      ? {from:b[0],to:b[1],label:""}
+      : {from:b.from,to:b.to,label:b.label||""});
+    rebuild(); normalize(); rebuild();
+    dirty=false;
+    $("status").textContent = bookings.length
+      ? `Loaded ${bookings.length} booking${bookings.length>1?"s":""}`
+      : "Loaded — no dates blocked";
+    $("status").style.color="rgba(255,255,255,.55)";
+  }catch(err){
+    bookings=[]; rebuild();
+    $("status").textContent="Starting fresh (no bookings.json found)";
+    $("status").style.color="rgba(255,255,255,.55)";
+  }
+  render();
+}
+
+$("download").onclick=()=>{
+  normalize(); rebuild();
+  const payload={
+    updated: iso(new Date()),
+    bookings: bookings.map(b=>({from:b.from,to:b.to,label:b.label||""}))
+  };
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="bookings.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(a.href);
+
+  dirty=false;
+  $("status").textContent="Downloaded — upload to go live";
+  $("status").style.color="rgba(255,255,255,.55)";
+  $("flash").classList.add("on");
+  setTimeout(()=>$("flash").classList.remove("on"),6000);
+};
+
+$("reload").onclick=()=>{
+  if(dirty && !confirm("You have unsaved changes. Discard them and reload from the site?")) return;
+  loadFromSite();
+};
+
+$("clearall").onclick=()=>{
+  if(!bookings.length) return;
+  if(!confirm("Remove ALL blocked dates? Every date will show as open to guests.")) return;
+  bookings=[]; rebuild(); markDirty(); render();
+};
+
+/* warn before losing edits */
+addEventListener("beforeunload",e=>{ if(dirty){ e.preventDefault(); e.returnValue=""; } });
+
+loadFromSite();
+</script>
+</body>
+</html>
