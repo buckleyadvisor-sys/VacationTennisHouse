@@ -215,15 +215,17 @@ input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(196,
 
       <section class="save">
         <h2>Publish your changes</h2>
-        <p>Your edits aren't live yet. Download the file, then upload it to your site.</p>
+        <p>Your edits aren't live yet. Download the file, then upload it to GitHub.</p>
         <button class="btn btn-gold btn-block" id="download">⬇ Download bookings.json</button>
         <ol class="steps">
           <li>Press the button above — it saves <b>bookings.json</b>.</li>
-          <li>Go to your Netlify site → <b>Deploys</b>.</li>
-          <li>Drag the new <b>bookings.json</b> onto the deploy area.</li>
-          <li>Done — the calendar updates within seconds.</li>
+          <li>Open your <b>GitHub</b> repo (VacationTennisHouse).</li>
+          <li>Click <b>Add file → Upload files</b>, drag the new <b>bookings.json</b> in.<br>
+              Same filename = it overwrites the old one.</li>
+          <li>Scroll down, click <b>Commit changes</b>.</li>
+          <li>Vercel redeploys automatically in ~30 seconds. Done.</li>
         </ol>
-        <div class="saved-flash" id="flash">Downloaded. Now upload it to your host to go live.</div>
+        <div class="saved-flash" id="flash">Downloaded. Now upload it to GitHub to go live.</div>
 
         <div class="toolbar">
           <button class="btn btn-ghost" id="reload">Reload from site</button>
@@ -432,7 +434,7 @@ $("download").onclick=()=>{
   URL.revokeObjectURL(a.href);
 
   dirty=false;
-  $("status").textContent="Downloaded — upload to go live";
+  $("status").textContent="Downloaded — upload to GitHub to go live";
   $("status").style.color="rgba(255,255,255,.55)";
   $("flash").classList.add("on");
   setTimeout(()=>$("flash").classList.remove("on"),6000);

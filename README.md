@@ -1,115 +1,141 @@
 # VacationTennisHouse — Website
 
-A complete, self-contained landing page. No build step, no dependencies.
+A complete, self-contained site. No build step, no dependencies.
+
+**Live at:** www.vacationtennishouse.com
+**Hosted on:** Vercel, connected to the GitHub repo `VacationTennisHouse`
 
 ---
 
-## 1. Put it online (about 60 seconds)
+## Changing availability (the thing you'll do most)
 
-**Easiest — Netlify Drop (free, no account needed to preview):**
-1. Go to https://app.netlify.com/drop
-2. Drag the whole `vacationtennishouse` **folder** onto the page.
-3. You get a live URL instantly. Create a free account to keep it and to
-   connect a custom domain (e.g. vacationtennishouse.com).
+**You never edit code to change dates.**
 
-**Alternative — Vercel:**
-1. Go to https://vercel.com/new
-2. Drag the same folder in, or connect a GitHub repo containing it.
+1. Open **www.vacationtennishouse.com/admin.html** — the Booking Manager.
+   It loads your current bookings automatically.
+2. **Click any open day** to block it. Click a booked day to free it up.
+   For a long stay, use **Block a stay** on the right — set the first and last
+   night and press the button. You can add a private label ("Dubai family")
+   that only you ever see.
+3. Press **Download bookings.json**.
+4. Go to your **GitHub** repo -> **Add file -> Upload files** -> drag the new
+   `bookings.json` in. Same filename means it overwrites the old one.
+5. Scroll down -> **Commit changes**.
+6. **Vercel redeploys automatically in ~30 seconds.** Same URL, updated calendar.
 
-Either host will serve `index.html` automatically. Nothing to configure.
+Blocked dates show struck-through and can't be selected by guests.
+
+### Faster shortcut for a small change
+
+Skip the admin page. In GitHub, click `bookings.json` -> **pencil icon** -> edit
+directly -> **Commit changes**. The format (both dates included in the block):
+
+```json
+{
+  "updated": "2026-07-11",
+  "bookings": [
+    { "from": "2026-08-10", "to": "2026-08-17", "label": "Dubai family" }
+  ]
+}
+```
+
+An empty list means every date shows as open:
+
+```json
+{ "updated": "2026-07-11", "bookings": [] }
+```
+
+> **Why the download/upload step?** A static site has no database to write to.
+> This is the trade: free hosting, nothing to break, no maintenance — at the
+> cost of one file upload when your bookings change.
 
 ---
 
-## 2. Everything you'll want to edit is in ONE place
+## A note on admin.html
+
+It's reachable at `www.vacationtennishouse.com/admin.html`. It's marked
+`noindex` so Google won't list it, and it **cannot change your live site on its
+own** — it only reads dates and generates a file for you to upload. But the URL
+isn't secret, so don't share it.
+
+If you'd rather it not exist publicly at all: **delete `admin.html` from the
+GitHub repo** and keep a copy on your Mac. It works fine opened straight from
+your desktop — the only difference is it won't auto-load your current bookings,
+so you'd start from a blank calendar.
+
+---
+
+## Other things you might want to change
 
 Open `index.html` and find the block near the bottom marked:
 
-```js
-/* ============================================================
-   CONFIG  —  EDIT EVERYTHING HERE
-   ============================================================ */
+```
+CONFIG  —  EDIT EVERYTHING HERE
 ```
 
-Inside it you can change:
+- **`email`** — where inquiry emails go (currently vacationtennishouse@gmail.com)
+- **`glance`** — the four "At a glance" boxes
+  (currently: Pool, Theater, Jacuzzi, Chef's Kitchen)
 
-- **`email`** — where inquiries are sent.
-- **`glance`** — the four "At a glance" feature boxes
-  (currently: Pool, Theater, Jacuzzi, Chef's Kitchen).
+To add **bed/bath/sleeps** counts, swap any entry:
 
-### Changing availability — use the Booking Manager
+```js
+glance: [
+  { n: "4", l: "Bedrooms" },
+  { n: "3", l: "Bathrooms" },
+  { n: "8", l: "Sleeps" },
+  { n: "Chef's", l: "Kitchen" }
+]
+```
 
-**You never edit code to change dates.** Open **`admin.html`** in your browser.
-
-1. **Click any open day** to block it. Click a booked day to free it up.
-   Or set a first/last night on the right and press **Block these dates** —
-   faster for a long stay. You can add a private label ("Dubai family") that
-   only you see.
-2. Press **⬇ Download bookings.json**.
-3. Go to your Netlify site → **Deploys** → drag the new `bookings.json` on.
-4. Done. The public calendar updates within seconds.
-
-Blocked dates show as struck-through and cannot be selected by guests.
-
-**Two ways to use admin.html:**
-- **On your computer** (recommended) — keep a copy of the site folder locally,
-  open `admin.html` from it. Simple, and the page is never public.
-- **On the live site** — it works there too (`yoursite.com/admin.html`). It's
-  marked `noindex` so Google won't list it, but the URL isn't secret. It can
-  only *read* your dates and generate a file; it cannot change your live site
-  on its own, so the risk is low. Don't publish the link.
-
-> Why the download step? A static site has no database to write to. This is the
-> honest trade: dead simple, free to host, nothing to break — at the cost of one
-> drag-and-drop when your bookings change.
+These were left out deliberately rather than guessed — a wrong sleeps count is
+the most common cause of a bad booking.
 
 ---
 
-## 3. Adding more photos later
+## Adding more photos
 
-1. Drop the new `.jpg` into the `images/` folder.
+1. Add the `.jpg` to the `images/` folder in GitHub.
 2. In `index.html`, find the `PHOTOS` list and add a line:
 
 ```js
 {src:"my-new-photo.jpg", cap:"Short caption", cats:["bedrooms"]},
 ```
 
-Valid `cats` values: `tennis`, `pool`, `bedrooms`, `interior`, `theater`,
-`gym`, `grounds`. A photo can belong to more than one.
+Valid categories: `tennis`, `pool`, `bedrooms`, `interior`, `theater`, `gym`,
+`grounds`. A photo can be in more than one.
+
+**Keep every file under 25 MB** — that's GitHub's web-upload limit.
 
 ---
 
-## 4. The video tour
+## The inquiry form
 
-The tour video is **self-hosted** at `video/tour.mp4` (no YouTube). It uses
-`preload="none"`, so the file only downloads when a visitor actually presses
-play — the page loads fast for everyone else. The poster still is the aerial
-drone shot.
+The "Email my inquiry" button opens the visitor's own email app with everything
+pre-filled (name, dates, guests, message) addressed to
+vacationtennishouse@gmail.com. Works everywhere, zero setup.
 
-To swap the video later, just replace `video/tour.mp4` with a new MP4 of the
-same name (H.264 + AAC is the safe format).
-
-Note: the video is ~33 MB, so the whole site folder is ~50 MB. Netlify and
-Vercel both handle this fine on their free tiers.
+If you'd rather inquiries land in your inbox **without** the visitor needing an
+email app, sign up at formspree.io (free tier is fine) — it's a small change to
+swap the form over.
 
 ---
 
-## 5. The inquiry form
+## The video
 
-Right now the "Email my inquiry" button opens the visitor's own email app
-with everything pre-filled. That works everywhere with zero setup.
+Self-hosted at `video/tour.mp4` (no YouTube). It only downloads when a visitor
+presses play, so the page stays fast. The poster still is the aerial drone shot.
 
-If you'd rather inquiries land in your inbox **without** the visitor needing
-an email app, sign up at https://formspree.io (free tier is fine) and I can
-swap the form over in about two minutes.
+To replace it: swap in a new MP4 with the same filename. Use H.264 + AAC, and
+keep it **under 25 MB** for GitHub.
 
 ---
 
-## What's in the site
+## What's on the site
 
-- Hero with video tour link
-- Video tour (self-hosted MP4, click-to-play so the page stays fast)
+- Hero + video tour (self-hosted, click-to-play)
 - Amenities explorer — 8 categories
 - Photo gallery — 49 photos, filterable, full-screen lightbox
-- Availability calendar — reads bookings.json, feeds the inquiry form
-- **admin.html** — private Booking Manager for blocking/unblocking dates
-- Inquiry form → vacationtennishouse@gmail.com
+- Availability calendar — reads `bookings.json`, feeds the inquiry form
+- Inquiry form -> vacationtennishouse@gmail.com
+- `admin.html` — private Booking Manager
