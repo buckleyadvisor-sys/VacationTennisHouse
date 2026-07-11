@@ -1,4 +1,6 @@
 {
   "updated": "2026-07-11",
-  "bookings": ["from": "2026-07-07", "to": "2026-08-15", "label": "Dubai Family" 
+  "bookings": [
+    { "from": "2026-07-07", "to": "2026-08-15", "label": "Dubai Family" }
+  ]
 }
